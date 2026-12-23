@@ -1,4 +1,5 @@
-const CACHE = "school-sms-v7-login-connection-fix";
+
+const CACHE = "school-sms-v8-fresh-login";
 
 const CORE = [
   "./",
@@ -27,7 +28,10 @@ self.addEventListener("install", event => {
       await Promise.all(
         CORE.map(async url => {
           try {
-            const response = await fetch(url, { cache: "reload" });
+            const response = await fetch(url, {
+              cache: "reload"
+            });
+
             if (response.ok) {
               await cache.put(url, response);
             }
@@ -38,6 +42,7 @@ self.addEventListener("install", event => {
       );
     })
   );
+
   self.skipWaiting();
 });
 
@@ -46,16 +51,48 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key.startsWith("school-sms-") && key !== CACHE)
+          .filter(key =>
+            key.startsWith("school-sms-") &&
+            key !== CACHE
+          )
           .map(key => caches.delete(key))
       )
     )
   );
+
   self.clients.claim();
 });
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+
+  const url = new URL(event.request.url);
+
+  // Always fetch JavaScript files from the network first.
+  if (
+    url.origin === self.location.origin &&
+    url.pathname.endsWith(".js")
+  ) {
+    event.respondWith(
+      fetch(event.request, { cache: "no-store" })
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache =>
+              cache.put(event.request, copy)
+            );
+          }
+          return response;
+        })
+        .catch(async () => {
+          return await caches.match(event.request) ||
+            new Response("JavaScript unavailable offline", {
+              status: 503
+            });
+        })
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then(async cached => {
@@ -63,18 +100,26 @@ self.addEventListener("fetch", event => {
 
       try {
         const response = await fetch(event.request);
-        if (response.ok && new URL(event.request.url).origin === self.location.origin) {
+
+        if (
+          response.ok &&
+          url.origin === self.location.origin
+        ) {
           const copy = response.clone();
-          caches.open(CACHE).then(cache => cache.put(event.request, copy));
+          caches.open(CACHE).then(cache =>
+            cache.put(event.request, copy)
+          );
         }
+
         return response;
+
       } catch (error) {
         if (event.request.mode === "navigate") {
-          return caches.match("./index.html");
+          return await caches.match("./index.html");
         }
+
         return new Response("Offline: File not available", {
-          status: 503,
-          headers: { "Content-Type": "text/plain" }
+          status: 503
         });
       }
     })
