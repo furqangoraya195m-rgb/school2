@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#082953">
+  <title>Garrison Good Luck Science School</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="GGL Science">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen" aria-label="School login">
+    <div class="login-card">
+      <img src="./icon-192.png" alt="School Monogram" class="login-logo">
+      <h1>School Management System</h1>
+      <p>Garrison Good Luck Science School</p>
+      <form id="loginForm" autocomplete="on">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" name="username" type="text" autocomplete="username" required>
+        <label for="loginPin">PIN</label>
+        <input id="loginPin" name="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+        <button class="btn btn-primary login-submit" id="loginSubmit" type="submit">LOGIN</button>
+        <div class="login-error" id="loginError" role="alert"></div>
+      </form>
+      <small>Login details are verified from Google Sheets.</small>
+    </div>
+  </section>
+  <div class="app-shell" id="appShell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">SMS</div><div><strong>School Management</strong><small>Offline Administration</small></div></div>
+      <nav id="navigation">
+        <button class="nav-link active" data-page="dashboard">▦ <span>Dashboard</span></button>
+        <div class="nav-caption">MANAGEMENT</div>
+        <button class="nav-link" data-page="teachers">♙ <span>Teacher Hiring</span></button>
+        <button class="nav-link" data-page="students">♧ <span>Student Admission / Update</span></button>
+        <button class="nav-link" data-page="subjects">▤ <span>Add Subjects</span></button>
+        <button class="nav-link" data-page="planner">▣ <span>Lesson Planner</span></button>
+        <div class="nav-caption">ATTENDANCE & EXAMS</div>
+        <button class="nav-link" data-page="teacher-attendance">✓ <span>Teachers Attendance</span></button>
+        <button class="nav-link" data-page="student-attendance">✓ <span>Students Attendance</span></button>
+        <button class="nav-link" data-page="monthly-tests">✎ <span>Monthly Tests</span></button>
+        <button class="nav-link" data-page="exam-results">▥ <span>Term / Annual Results</span></button>
+        <div class="nav-caption">REPORTS</div>
+        <button class="nav-link" data-page="reports">▧ <span>Attendance Reports</span></button>
+        <button class="nav-link" data-page="result-cards">▤ <span>Result Cards</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Offline-first database</div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Menu">☰</button>
+        <div class="school-brand">
+          <img src="./icon-192.png" alt="School Monogram" class="school-logo">
+          <div class="school-brand-text">
+            <div class="school-name">Garrison Good Luck Science School</div>
+            <div class="school-tagline">Learn • Grow • Excel</div>
+            <div class="current-page" id="pageTitle">Dashboard</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="dbStatus" class="status-pill">Database starting…</span>
+          <button class="btn btn-light" id="cloudUploadBtn" type="button">Upload to Sheets</button>
+          <button class="btn btn-light" id="cloudDownloadBtn" type="button">Download from Sheets</button>
+          <button class="btn btn-light" id="backupBtn">Export Backup</button>
+          <button class="btn btn-light" id="logoutBtn" type="button">Logout</button>
+          <label class="btn btn-light file-label">Import Backup<input id="restoreInput" type="file" accept="application/json"></label>
+        </div>
+      </header>
+      <section class="content" id="pageContent"><div class="loading">Loading school database…</div></section>
+      <footer>School Management System <span>•</span> Offline data is stored in this browser on this device.</footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="./database/db.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/teachers.js"></script>
+  <script src="./js/students.js"></script>
+  <script src="./js/academics.js"></script>
+  <script src="./js/attendance.js"></script>
+  <script src="./js/exams.js"></script>
+  <script src="./js/reports.js"></script>
+  <script src="./sync/sync-manager.js"></script>
+  <script src="./app.js"></script>
+  <script src="./sw-register.js"></script>
+</body>
+</html>

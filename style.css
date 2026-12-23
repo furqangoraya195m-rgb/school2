@@ -1,0 +1,90 @@
+:root{--navy:#07517f;--navy2:#0a679b;--blue:#0788c9;--gold:#d7ad58;--bg:#eaf3f8;--card:#fff;--text:#1c2735;--muted:#718096;--line:#dbe7ef;--green:#16845b;--red:#c44747;--radius:14px;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh;display:flex}.sidebar{width:260px;background:var(--navy);color:#fff;padding:22px 14px;display:flex;flex-direction:column;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 27px}.brand-mark{width:43px;height:43px;border-radius:12px;background:var(--gold);color:#17263a;display:grid;place-items:center;font-weight:900;font-size:13px}.brand strong{display:block;font-size:14px}.brand small{display:block;color:#aab8ca;font-size:11px;margin-top:4px}.nav-caption{font-size:10px;letter-spacing:1.2px;color:#8294ab;padding:20px 12px 8px}.nav-link{border:0;background:transparent;color:#c6d1df;text-align:left;width:100%;padding:11px 12px;border-radius:9px;display:flex;gap:12px;align-items:center;font-size:13px;margin:2px 0}.nav-link:hover,.nav-link.active{background:#2a405c;color:#fff}.nav-link.active{box-shadow:inset 3px 0 var(--gold)}.sidebar-foot{margin-top:auto;color:#9fb0c4;font-size:11px;padding:18px 8px 4px}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#42c58a;margin-right:7px}.main{min-width:0;flex:1;display:flex;flex-direction:column;background:linear-gradient(#ffffffa8,#f5fbffb8),url("./school-campus-bg.png") center/cover fixed}.topbar{background:linear-gradient(110deg,#07517f,#087db4);border-bottom:4px solid #43b8e8;padding:12px 26px;display:flex;align-items:center;gap:16px;justify-content:space-between;color:#fff;box-shadow:0 4px 18px #063a5b2b}.school-identity{display:flex;align-items:center;gap:13px;min-width:230px}.school-logo{width:54px;height:54px;object-fit:cover;border-radius:12px;border:2px solid #ffffffaa;box-shadow:0 2px 8px #00324a55}.school-heading strong{display:block;font-size:17px;letter-spacing:.1px;color:#fff}.school-heading span{display:block;font-size:12px;color:#d9f2ff;margin-top:4px;font-weight:600}h1{font-size:22px;margin:4px 0 0}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.content{padding:26px 30px;max-width:1500px;width:100%;margin:0 auto;flex:1;background:linear-gradient(135deg,#ffffff24,#dceefa24)}footer{padding:14px 30px;color:#e4f5ff;font-size:11px;border-top:1px solid #ffffff30;background:#07517f}footer span{padding:0 5px}.mobile-menu{display:none;border:0;background:#ffffff22;color:#fff;border-radius:8px;padding:8px 11px}.status-pill{font-size:11px;color:var(--green);background:#e8f7f0;border-radius:20px;padding:7px 10px}.btn{border:0;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:650}.btn-primary{background:var(--blue);color:#fff}.btn-dark{background:var(--navy);color:#fff}.btn-light{background:#f4fbff;color:#07517f;border:1px solid #c4e7f8}.btn-danger{background:#fff0f0;color:var(--red)}.file-label{display:inline-flex;align-items:center}.file-label input{display:none}.grid{display:grid;gap:16px}.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.stat-card,.panel,.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 3px 12px #24364b08}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:29px;font-weight:750;margin-top:9px}.stat-note{font-size:11px;color:#96a1af;margin-top:5px}.panel{margin-top:18px}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}.panel h2,.form-card h2{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:11px;color:#0876ad;font-weight:750;letter-spacing:.15px}.field input,.field select,.field textarea,.toolbar input,.toolbar select{width:100%;border:1px solid #cbdde9;background:#fff;border-radius:8px;padding:10px 11px;outline:none;color:var(--text);min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.toolbar input:focus{border-color:#7da5f5;box-shadow:0 0 0 3px #2f6fed14}.field textarea{min-height:75px;resize:vertical}.form-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar input{max-width:290px}.toolbar select{max-width:190px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:12px}th{background:#f5f7fa;color:#59677a;text-align:left;font-size:10px;letter-spacing:.4px;text-transform:uppercase}td,th{padding:11px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}.empty{text-align:center;color:#8a96a5;padding:30px}.actions{display:flex;gap:6px}.mini{font-size:10px;padding:6px 8px;border-radius:6px;border:0}.badge{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:700;background:#eef3fb;color:#45617f}.badge.present{background:#e7f7ef;color:#16845b}.badge.absent{background:#fff0f0;color:#c44747}.badge.leave{background:#fff7e6;color:#a36b0a}.section-title{font-size:13px;font-weight:750;margin:22px 0 12px}.two-col{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.4fr);gap:16px}.check-row{display:flex;gap:14px;flex-wrap:wrap}.check-row label{font-size:12px;display:flex;align-items:center;gap:6px}.loading{padding:40px;text-align:center;color:var(--muted)}.toast-region{position:fixed;right:18px;bottom:18px;display:grid;gap:8px;z-index:50}.toast{background:#17283d;color:#fff;padding:11px 15px;border-radius:9px;font-size:12px;box-shadow:0 6px 22px #0002}.report-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.report-card{padding:14px;border:1px solid var(--line);border-radius:10px}.report-card strong{font-size:22px;display:block;margin-top:8px}.notice{padding:12px 14px;background:#fff8e9;border:1px solid #f2dfb7;color:#775719;border-radius:9px;font-size:12px;line-height:1.5}.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px}.subtabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;font-size:11px}.subtabs button.active{background:var(--navy);color:#fff}.print-only{display:none}
+@media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:1fr}}
+@media(max-width:700px){.school-identity{min-width:0;flex:1}.school-logo{width:43px;height:43px}.school-heading strong{font-size:13px;line-height:1.25}.school-heading span{font-size:11px}.topbar{padding:12px}.sidebar{position:fixed;z-index:30;left:-270px;top:0;bottom:0;transition:left .2s}.sidebar.open{left:0}.topbar{padding:14px 15px;justify-content:flex-start;flex-wrap:wrap}.mobile-menu{display:block}.top-actions{width:100%;margin-left:42px}.content{padding:17px 12px}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-value{font-size:23px}.form-grid{grid-template-columns:1fr}.report-cards{grid-template-columns:1fr 1fr}footer{padding:12px}.top-actions .status-pill{display:none}}
+@media print{.sidebar,.topbar,.form-card,.toolbar,.actions,footer,.no-print{display:none!important}.content{padding:0;max-width:none}.panel{border:0;box-shadow:none}.print-only{display:block}body{background:#fff}}
+
+
+/* ===== GARRISON SCHOOL BLUE DESIGN - VERIFIED UPDATE ===== */
+body {
+  background:
+    linear-gradient(rgba(239,247,252,.78), rgba(239,247,252,.82)),
+    url("./school-campus-bg.png") center center / cover fixed no-repeat;
+}
+.topbar {
+  background: linear-gradient(110deg, #064b7b, #078fc4);
+  color: #fff;
+  border-bottom: 3px solid #e9bd58;
+  box-shadow: 0 3px 12px rgba(18,59,90,.15);
+  flex-wrap: wrap;
+}
+.school-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 260px;
+}
+.school-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+  border-radius: 12px;
+  border: 2px solid #e9bd58;
+}
+.school-name {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+}
+.school-tagline {
+  color: #d9efff;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.current-page {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+.top-actions .btn-light {
+  background: #fff;
+  color: #07558a;
+}
+.topbar .status-pill {
+  background: #e4fff1;
+  color: #087b50;
+}
+.field label {
+  color: #075e98;
+  font-size: 12px;
+  font-weight: 750;
+}
+.field input, .field select, .field textarea,
+.toolbar input, .toolbar select {
+  background: #fff;
+  border-color: #cbddeb;
+}
+th {
+  background: #e5f3fc;
+  color: #07558a;
+}
+footer {
+  background: #07558a;
+  color: #e4f2fc;
+  border-top: 2px solid #e9bd58;
+}
+@media (max-width:700px) {
+  body { background-attachment: scroll; }
+  .school-brand { min-width: 0; flex: 1; }
+  .school-name { font-size: 14px; }
+  .school-logo { width: 45px; height: 45px; }
+  .top-actions { margin-left: 0; }
+}
+
+
+/* Single Google-Sheets verified login */
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(rgba(3,37,65,.72),rgba(3,37,65,.78)),url("./school-campus-bg.png") center/cover fixed}.login-card{width:min(100%,390px);background:#fff;border:1px solid #d7e5ef;border-top:5px solid var(--gold);border-radius:18px;padding:30px;box-shadow:0 18px 55px #001b3266;text-align:center}.login-logo{width:76px;height:76px;object-fit:contain;border-radius:16px;background:#f4f8fb;padding:5px}.login-card h1{font-size:21px;color:var(--navy);margin:15px 0 5px}.login-card>p{font-size:12px;color:var(--muted);margin:0 0 24px}.login-card form{text-align:left;display:grid;gap:8px}.login-card label{font-size:12px;font-weight:750;color:var(--navy)}.login-card input{width:100%;border:1px solid #cbdde9;border-radius:9px;padding:12px;margin-bottom:8px;outline:none}.login-card input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0788c91c}.login-submit{width:100%;padding:12px;margin-top:5px}.login-error{min-height:18px;color:var(--red);font-size:12px;text-align:center}.login-card>small{display:block;color:var(--muted);font-size:10px;margin-top:17px}.app-shell[hidden]{display:none!important}
+@media(max-width:700px){.login-card{padding:25px 21px}.login-screen{background-attachment:scroll}}
